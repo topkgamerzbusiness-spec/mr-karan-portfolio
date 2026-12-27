@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Mr. Karan — Video Editor & Content Creator. Short and long-form video editing.">
+  <meta name="theme-color" content="#080b12">
+  <title>Mr. Karan | Video Editor & Content Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b12;
+      --panel: #101621;
+      --text: #f4f7fb;
+      --muted: #9aa8ba;
+      --blue: #38bdf8;
+      --cyan: #67e8f9;
+      --line: rgba(255, 255, 255, .1);
+      --max: 1160px
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 'DM Sans', sans-serif;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    .container {
+      width: min(var(--max), 90%);
+      margin: auto
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #080b12ed;
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .logo {
+      font: 700 25px 'Space Grotesk'
+    }
+
+    .logo span {
+      color: var(--blue)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan)
+    }
+
+    .nav-cta,
+    .primary {
+      display: inline-block;
+      padding: 12px 19px;
+      border-radius: 8px;
+      background: linear-gradient(110deg, #0284c7, #38bdf8);
+      color: #04111b;
+      font-weight: 800;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer
+    }
+
+    .menu {
+      display: none;
+      background: none;
+      color: white;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 7px
+    }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0
+    }
+
+    .eyebrow,
+    .tag {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid #38bdf844;
+      background: #38bdf811;
+      padding: 8px 13px;
+      border-radius: 30px
+    }
+
+    h1 {
+      font: 700 clamp(48px, 8vw, 86px)/1.08 'Space Grotesk';
+      letter-spacing: -3px;
+      margin: 25px 0
+    }
+
+    h1 span {
+      color: var(--cyan)
+    }
+
+    .hero p,
+    .intro {
+      color: var(--muted);
+      max-width: 650px;
+      line-height: 1.9
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 28px
+    }
+
+    .secondary {
+      display: inline-block;
+      padding: 11px 19px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 700
+    }
+
+    .hero-note {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .hero-note span:before {
+      content: '✦ ';
+      color: var(--blue)
+    }
+
+    section {
+      padding: 90px 0
+    }
+
+    .dark {
+      background: #0b1019
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 35px
+    }
+
+    h2 {
+      font: 700 clamp(32px, 5vw, 48px)/1.15 'Space Grotesk';
+      letter-spacing: -1.5px;
+      margin: 10px 0 14px
+    }
+
+    .section-head p,
+    .about p {
+      color: var(--muted);
+      line-height: 1.9
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center
+    }
+
+    .about-visual {
+      min-height: 320px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 70% 25%, #38bdf833, transparent 40%), linear-gradient(145deg, #15283b, #0d1420)
+    }
+
+    .mark {
+      font: 700 78px 'Space Grotesk';
+      color: var(--cyan)
+    }
+
+    .about p {
+      margin: 14px 0
+    }
+
+    .points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px
+    }
+
+    .points div {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px
+    }
+
+    .points span {
+      color: var(--blue)
+    }
+
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 28px
+    }
+
+    .filter {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 13px
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--cyan);
+      color: #06131c;
+      border-color: var(--cyan)
+    }
+
+    .projects,
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .project,
+    .service {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .25s
+    }
+
+    .project:hover,
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf877
+    }
+
+    .project.hidden {
+      display: none
+    }
+
+    .thumb {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #12324a, #101725);
+      font: 700 22px 'Space Grotesk';
+      letter-spacing: 1px
+    }
+
+    .project:nth-child(2) .thumb {
+      background: linear-gradient(135deg, #40213c, #171729)
+    }
+
+    .project:nth-child(3) .thumb {
+      background: linear-gradient(135deg, #17413e, #101c29)
+    }
+
+    .project:nth-child(4) .thumb {
+      background: linear-gradient(135deg, #42301b, #1b1b27)
+    }
+
+    .project:nth-child(5) .thumb {
+      background: linear-gradient(135deg, #1b3155, #171729)
+    }
+
+    .project:nth-child(6) .thumb {
+      background: linear-gradient(135deg, #34304c, #111827)
+    }
+
+    .project-info {
+      padding: 18px
+    }
+
+    .category {
+      color: var(--blue);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-weight: 800
+    }
+
+    .project h3,
+    .service h3 {
+      font: 600 19px 'Space Grotesk';
+      margin: 7px 0
+    }
+
+    .project p,
+    .service p,
+    .step p {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .service {
+      padding: 25px
+    }
+
+    .service-icon {
+      font-size: 22px;
+      color: var(--cyan);
+      margin-bottom: 12px
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .step {
+      padding: 20px 15px;
+      border-top: 1px solid #38bdf877;
+      background: linear-gradient(#38bdf80d, transparent)
+    }
+
+    .number {
+      font: 700 30px 'Space Grotesk';
+      color: var(--blue)
+    }
+
+    .step h3 {
+      margin: 10px 0 5px
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 60px 22px;
+      border: 1px solid #38bdf844;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at top, #0ea5e929, transparent 65%), var(--panel)
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 24px
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px
+    }
+
+    .socials a {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px
+    }
+
+    .socials a:hover {
+      border-color: var(--blue);
+      color: var(--cyan)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    @media(max-width:850px) {
+
+      .projects,
+      .services {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .about-grid {
+        gap: 25px
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:650px) {
+      nav {
+        height: 66px
+      }
+
+      .menu {
+        display: block
+      }
+
+      .nav-cta {
+        display: none
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: #0c121d;
+        padding: 22px 5%;
+        flex-direction: column;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav-links.open {
+        display: flex
+      }
+
+      .hero {
+        min-height: 0;
+        padding: 85px 0
+      }
+
+      .about-grid,
+      .projects,
+      .services {
+        grid-template-columns: 1fr
+      }
+
+      .about-visual {
+        min-height: 230px
+      }
+
+      section {
+        padding: 70px 0
+      }
+
+      h1 {
+        letter-spacing: -2px
+      }
+
+      .hero-note {
+        gap: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">MR. <span>KARAN.</span></a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Let's Work Together ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">✦ Video Editor & Content Creator</div>
+        <h1>Turning Ideas Into<br><span>Visual Stories.</span></h1>
+        <p>I help creators, brands and businesses turn raw footage into engaging videos that capture attention,
+          communicate ideas and leave a lasting impression.</p>
+        <div class="actions"><a class="primary" href="#portfolio">Explore My Work ↗</a><a class="secondary"
+            href="#contact">Let's Talk</a></div>
+        <div class="hero-note"><span>Short & Long-form Content</span><span>Creative Storytelling</span><span>Video
+            Editing</span></div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="mark">MK.</div>
+        </div>
+        <div class="about">
+          <div class="tag">A little about me</div>
+          <h2>Creative thinking.<br>Meaningful editing.</h2>
+          <p>I'm Karan, a video editor and content creator passionate about transforming ordinary footage into
+            compelling visual experiences.</p>
+          <p>My approach combines storytelling, pacing, sound design and visual details to make every edit feel
+            intentional. I enjoy working on different styles of content and bringing each idea to life.</p>
+          <div class="points">
+            <div><span>✦</span> Creative Storytelling</div>
+            <div><span>✦</span> Detail-Oriented Editing</div>
+            <div><span>✦</span> Audience-Focused Content</div>
+            <div><span>✦</span> Consistent Communication</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="dark" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Selected work</div>
+          <h2>Work That Speaks.</h2>
+          <p>A selection of editing styles and creative projects. Real project previews will be added here.</p>
+        </div>
+        <div class="filters"><button class="filter active" data-filter="all">All Work</button><button class="filter"
+            data-filter="reels">Reels & Shorts</button><button class="filter"
+            data-filter="podcast">Podcast</button><button class="filter" data-filter="gaming">Gaming</button><button
+            class="filter" data-filter="travel">Travel</button><button class="filter" data-filter="brand">Brand
+            Content</button><button class="filter" data-filter="creative">Creative Edit</button></div>
+        <div class="projects">
+          <a href="reels.html" class="project-link">
+  <article class="project" data-category="reels">
+            <div class="thumb">REELS / SHORTS</div>
+            <div class="project-info">
+              <div class="category">Short-form Editing</div>
+              <h3>Reels & Shorts</h3>
+              <p>Fast-paced edits designed for short-form platforms.</p>
+            </div>
+          </article>
+          </a>
+          <a href="podcast.html" class="project-link">
+  <article class="project" data-category="podcast">
+            <div class="thumb">PODCAST</div>
+            <div class="project-info">
+              <div class="category">Podcast Editing</div>
+              <h3>Podcast Moments</h3>
+              <p>Turning conversations into engaging video clips.</p>
+            </div>
+          </article>
+          </a>
+         <a href="gaming.html" class="project-link">
+  <article class="project" data-category="gaming">
+    <div class="thumb">GAMING</div>
+    <div class="project-info">
+      <div class="category">Gaming Content</div>
+      <h3>Gaming Edits</h3>
+      <p>Energetic edits, highlights and gaming storytelling.</p>
+    </div>
+  </article>
+</a>
+          <a href="travel.html" class="project-link">
+  <article class="project" data-category="travel">
+    <div class="thumb">TRAVEL FILM</div>
+    <div class="project-info">
+      <div class="category">Travel & Cinematic</div>
+      <h3>Travel Stories</h3>
+      <p>Creating atmosphere through pacing, music and visuals.</p>
+    </div>
+  </article>
+</a>
+         <a href="brand.html" class="project-link">
+  <article class="project" data-category="brand">
+    <div class="thumb">BRAND CONTENT</div>
+    <div class="project-info">
+      <div class="category">Promotional Editing</div>
+      <h3>Brand Promotions</h3>
+      <p>Clear and engaging content for products and services.</p>
+    </div>
+  </article>
+</a>
+          <a href="creative.html" class="project-link">
+  <article class="project" data-category="creative">
+            <div class="thumb">CREATIVE EDIT</div>
+            <div class="project-info">
+              <div class="category">Creative Editing</div>
+              <h3>Creative Reels</h3>
+              <p>Visual storytelling with transitions and sound design.</p>
+            </div>
+          </article>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">What I do</div>
+          <h2>Editing Services.</h2>
+          <p>From a single short video to a consistent content workflow, I focus on making every edit clear, engaging
+            and purposeful.</p>
+        </div>
+        <div class="services">
+          <div class="service">
+            <div class="service-icon">▶</div>
+            <h3>Reels & Shorts</h3>
+            <p>Engaging short-form videos for Instagram, YouTube and other platforms.</p>
+          </div>
+          <div class="service">
+            <div class="service-icon">◉</div>
+            <h3>Podcast Editing</h3>
+            <p>Clean cuts, captions, engaging moments and social-ready clips.</p>
+          </div>
+          <div class="service">
+            <div class="service-icon">⌁</div>
+            <h3>Gaming Videos</h3>
+            <p>Highlights, montages, gaming shorts and gaming storytelling.</p>
+          </div>
+          <div class="service">
+            <div class="service-icon">◇</div>
+            <h3>Travel & Cinematic</h3>
+            <p>Visual storytelling with thoughtful pacing, music and atmosphere.</p>
+          </div>
+          <div class="service">
+            <div class="service-icon">✦</div>
+            <h3>Promotional Videos</h3>
+            <p>Creative videos for brands, products and business promotions.</p>
+          </div>
+          <div class="service">
+            <div class="service-icon">✧</div>
+            <h3>Creative Content</h3>
+            <p>Comedy, roast, grooming and other creator-focused content.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="dark" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">How I work</div>
+          <h2>Simple. Clear. Creative.</h2>
+          <p>A straightforward process to keep every project moving smoothly.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="number">01</div>
+            <h3>Understand</h3>
+            <p>We discuss your goals, audience, references and editing style.</p>
+          </div>
+          <div class="step">
+            <div class="number">02</div>
+            <h3>Plan</h3>
+            <p>I organize the footage and shape the direction of the edit.</p>
+          </div>
+          <div class="step">
+            <div class="number">03</div>
+            <h3>Create</h3>
+            <p>The video comes together through editing, sound and visual details.</p>
+          </div>
+          <div class="step">
+            <div class="number">04</div>
+            <h3>Deliver</h3>
+            <p>We review the result, make agreed revisions and finalize the video.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+  <div class="tag">Have a project in mind?</div>
+  <h2>Let's Create Something Worth Watching.</h2>
+  <p>Have an idea, a project or a collaboration in mind? Let's talk about how we can bring it to life.</p>
+
+  <a class="primary" href="https://wa.me/918955544310">Start a Conversation ↗</a>
+
+  <div class="socials">
+    <a href="https://www.linkedin.com/in/mr-karan-video-editor?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn ↗</a>
+    <a href="https://wa.me/918955544310" target="_blank">WhatsApp ↗</a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=karankumar895554@gmail.com">Email ↗</a>
+  </div>
+</div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MR. KARAN.</strong> — Video Editor & Content Creator</div>
+      <div>© <span id="year"></span> Mr. Karan. All rights reserved.</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? '✕' : '☰'; });
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = '☰'; }));
+   const filterButtons = document.querySelectorAll('.filter');
+const projectGrid = document.querySelector('.projects');
+const projectLinks = Array.from(projectGrid.querySelectorAll('.project-link'));
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+
+    const filter = button.dataset.filter;
+
+    const matching = projectLinks.filter(link => {
+      const card = link.querySelector('.project');
+      return filter === 'all' || card.dataset.category === filter;
+    });
+
+    const others = projectLinks.filter(link => !matching.includes(link));
+
+    [...matching, ...others].forEach(link => {
+      projectGrid.appendChild(link);
+    });
+
+    projectLinks.forEach(link => {
+      const card = link.querySelector('.project');
+      card.classList.toggle(
+        'hidden',
+        filter !== 'all' && card.dataset.category !== filter
+      );
+    });
+  });
+});
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
